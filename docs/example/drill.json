@@ -1,0 +1,161 @@
+{
+  "format": "artifact-drill/v1",
+  "version": "0.1.0",
+  "synthetic": true,
+  "created_utc": "2026-12-22T22:49:41+00:00",
+  "system": "Linux",
+  "python": "3.12.16",
+  "modules": 120,
+  "source_available_at_restore": false,
+  "snapshot": {
+    "snapshot": "3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941",
+    "files": 600,
+    "bytes": 84042,
+    "new_objects": 481,
+    "new_bytes": 76664,
+    "sidecars_checked": 240
+  },
+  "repeat_snapshot_new_objects": 0,
+  "vault": {
+    "snapshot": "3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941",
+    "files": 600,
+    "objects_checked": 481,
+    "bytes_checked": 76664,
+    "sidecars_checked": 240,
+    "status": "ok"
+  },
+  "resumed_files_skipped": 5,
+  "detected": {
+    "snapshot": "3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941",
+    "scope": [
+      "*"
+    ],
+    "status": "drift",
+    "files": 600,
+    "matched": 598,
+    "missing": 1,
+    "changed": 1,
+    "extra": [],
+    "differences": [
+      {
+        "kind": "changed",
+        "path": "org/example/fixture/fixture-0000/1.0.0/fixture-0000-1.0.0.jar",
+        "expected": "7d53dcbd5dc1bab230ee047f92f63e3716cc67387e06049eabf903f826ac38be",
+        "actual": "27fe437f1343f620729a21935d80a37fa12639771c772af4283e6407b5d121e7",
+        "actual_bytes": 699
+      },
+      {
+        "kind": "missing",
+        "path": "org/example/fixture/fixture-0001/1.0.0/fixture-0001-1.0.0.pom",
+        "expected": "523811a816be6a2852735ffafc3cd049f6024196265cced37d529d27650df73e"
+      }
+    ]
+  },
+  "jar_repair": {
+    "snapshot": "3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941",
+    "scope": [
+      "org.example.fixture:fixture-0000:1.0.0"
+    ],
+    "before": {
+      "status": "drift",
+      "files": 5,
+      "matched": 4,
+      "missing": 0,
+      "changed": 1,
+      "extra": [],
+      "differences": [
+        {
+          "kind": "changed",
+          "path": "org/example/fixture/fixture-0000/1.0.0/fixture-0000-1.0.0.jar",
+          "expected": "7d53dcbd5dc1bab230ee047f92f63e3716cc67387e06049eabf903f826ac38be",
+          "actual": "27fe437f1343f620729a21935d80a37fa12639771c772af4283e6407b5d121e7",
+          "actual_bytes": 699
+        }
+      ]
+    },
+    "selected_bytes": 699,
+    "needs_repair_flag": false,
+    "written": 1,
+    "written_bytes": 699,
+    "quarantine": "quarantine/41980e4101874006a993c95ca39b16f3",
+    "after": {
+      "status": "ok",
+      "files": 5,
+      "matched": 5,
+      "missing": 0,
+      "changed": 0,
+      "extra": [],
+      "differences": []
+    },
+    "status": "ok"
+  },
+  "pom_recovery": {
+    "snapshot": "3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941",
+    "scope": [
+      "*"
+    ],
+    "before": {
+      "status": "drift",
+      "files": 600,
+      "matched": 599,
+      "missing": 1,
+      "changed": 0,
+      "extra": [],
+      "differences": [
+        {
+          "kind": "missing",
+          "path": "org/example/fixture/fixture-0001/1.0.0/fixture-0001-1.0.0.pom",
+          "expected": "523811a816be6a2852735ffafc3cd049f6024196265cced37d529d27650df73e"
+        }
+      ]
+    },
+    "selected_bytes": 208,
+    "needs_repair_flag": false,
+    "written": 1,
+    "written_bytes": 208,
+    "quarantine": null,
+    "after": {
+      "status": "ok",
+      "files": 600,
+      "matched": 600,
+      "missing": 0,
+      "changed": 0,
+      "extra": [],
+      "differences": []
+    },
+    "status": "ok"
+  },
+  "written": 2,
+  "written_bytes": 907,
+  "verified": {
+    "snapshot": "3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941",
+    "scope": [
+      "*"
+    ],
+    "status": "ok",
+    "files": 600,
+    "matched": 600,
+    "missing": 0,
+    "changed": 0,
+    "extra": [],
+    "differences": []
+  },
+  "repeat_restore_writes": 0,
+  "smoke": {
+    "executed": true,
+    "result": "Scale.convert(6) = 42"
+  },
+  "elapsed_ms": {
+    "snapshot": 910.601,
+    "repeat_snapshot": 955.497,
+    "vault_check": 54.219,
+    "partial_restore": 15.762,
+    "resume": 959.527,
+    "detect": 121.659,
+    "repair_jar": 172.812,
+    "restore_pom": 196.374,
+    "verify": 84.958,
+    "repeat_restore": 225.6,
+    "java_consumer": 670.167
+  }
+}

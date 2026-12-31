@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery drill · Artifact Migration &amp; Recovery Toolkit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f0;color:#152e33;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:934px;margin:auto;padding:36px 26px 32px}
+header,.between,.time{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:0 0 24px;font-size:14px;font-weight:650;line-height:1.28}
+.brand{display:flex;align-items:center;gap:11px}.mark{display:flex;align-items:end;gap:3px;flex-shrink:0}
+.mark i{width:7px;background:#08745d;border-radius:2px;height:26px}.mark i:first-child{height:14px}.mark i:last-child{height:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,5.5vw,46px);letter-spacing:-.04em;line-height:1.15;font-weight:650;margin:14px 0}
+h2{font-size:20px;letter-spacing:-.02em;line-height:1.35}p{color:#50646b;font-size:14px}
+code,.cap,small,.num,.tag{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.cap,small{font-size:12px;letter-spacing:.04em}.cap{font-weight:bold;text-transform:uppercase}
+.hero{background:#103b3d;border-radius:18px;padding:32px 34px;color:#fff}
+.hero .cap{color:#a4efd1}.hero p{color:#d1e5e5}.hero .date{color:#d1e5e5}
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid #416767}
+.num{font-size:clamp(25px,4vw,36px);font-weight:650;letter-spacing:-.05em;display:block;color:#c0f9d4;line-height:1.3}
+.metrics p{font-size:14px}.panel{padding:26px 30px;border:1px solid #dae2db;background:#fff;border-radius:16px;margin-top:16px}
+.matrix{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin:18px 0}
+.matrix i,.dot{display:block;height:13px;background:#7dc9b3;border-radius:3px}
+.matrix .changed,.dot.changed{background:#ca5147}.matrix .missing,.dot.missing{background:#eda438}
+.matrix .both{background:linear-gradient(110deg,#ca5147 0 50%,#eda438 50%)}
+.dot{display:inline-block;height:10px;width:10px;margin-right:6px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#344f55}
+#repaired:checked~.matrix i{background:#7dc9b3}#repaired:checked~.legend .fault{display:none}
+#repaired:checked~.between label,#lang:checked~main header label{background:#dcf5e9;border-color:#96d7be}
+label{border:1px solid #c5d4cf;cursor:pointer;display:inline-block;font-weight:600;font-size:13px;color:#145b50;white-space:nowrap;padding:7px 11px;background:white;border-radius:10px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+#lang:focus-visible~main header label,#repaired:focus-visible~.between label{outline:3px solid #187cb2}
+#lang:not(:checked)~main span[lang=zh],#lang:checked~main span[lang=en],#repaired:checked~.between .pre,#repaired:not(:checked)~.between .post{display:none}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:14px;color:#374e52;padding:15px 0;border-top:1px solid #e3eae6;font-size:14px}
+.row code{font-size:13px;color:#102f31;overflow-wrap:anywhere}.row:first-of-type{margin-top:18px}
+.tag{font-size:12px;font-weight:600;text-align:center;border-radius:6px;background:#fff1d7;color:#774500;padding:5px}
+.tag.changed{background:#feece7;color:#a4372d}.note{margin:8px 0 0}.rule{margin-top:22px;padding-top:18px;border-top:1px solid #e3eae6}
+.probe{display:inline-block;margin:10px 0 6px;padding:6px 12px;border-radius:7px;background:#e6f7ef;color:#095940;font-size:15px}
+.sid{font-size:13px;word-break:break-all;display:block;padding-top:6px}
+summary{cursor:pointer;color:#145b50;font-weight:650}.time{font-size:14px;border-bottom:1px solid #e3eae6;padding:8px 0}
+footer{font-size:12px;color:#53676b;padding:20px 4px}footer p{margin-top:6px;font-size:12px}
+@media(max-width:600px){main{padding:22px 14px}.hero,.panel{padding:20px 17px}.hero .between{display:block}
+header{font-size:13px;padding-bottom:16px}.hero .date{display:block;margin-top:6px}
+h2{font-size:17px}.metrics{grid-template-columns:1.25fr 1fr .9fr;gap:10px;margin-top:18px;padding-top:14px}
+.metrics p{font-size:12px}.matrix{gap:3px}.matrix i{height:11px}.legend{gap:11px;font-size:12px}
+.row{grid-template-columns:75px minmax(0,1fr);gap:4px 10px}.row>span:last-child{grid-column:2;font-size:13px}
+.row code{font-size:12px}label{font-size:12px;padding:7px}.cap,small{font-size:11px}}
+@media print{body{background:white}main{padding:0}label{display:none}.panel,.hero{break-inside:avoid}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}details{display:none}}
+</style></head><body>
+<input type="checkbox" id="lang" aria-label="Switch language">
+<main><header><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Artifact Migration &amp; Recovery Toolkit</div>
+<label for="lang"><span lang="en">中文</span><span lang="zh">English</span></label></header>
+<section class="hero"><div class="between"><div class="cap"><span lang="en">Recovery drill · Passed</span><span lang="zh">恢复演练 · 通过</span></div>
+<small class="date">2026-12-22 22:49:41 UTC</small></div>
+<h1><span lang="en">All 600 files verified.</span><span lang="zh">600 个文件全部通过校验</span></h1>
+<p><span lang="en">We removed the synthetic source before migration, then damaged a JAR and deleted a POM at the destination.</span>
+<span lang="zh">在迁移前移除模拟源仓库。迁移完成后，在目标仓库改坏一个 JAR 并删除一个 POM。</span></p>
+<div class="metrics">
+<div><b class="num">120</b><p><span lang="en">Maven modules</span><span lang="zh">Maven 模块</span></p></div>
+<div><b class="num">2</b><p><span lang="en">Files repaired</span><span lang="zh">修复文件</span></p></div>
+<div><b class="num">0</b><p><span lang="en">Repeat writes</span><span lang="zh">重复写入</span></p></div></div>
+</section>
+<section class="panel"><input id="repaired" type="checkbox">
+<div class="between"><h2><span class="pre"><span lang="en">Before repair</span><span lang="zh">修复前</span></span><span class="post"><span lang="en">After repair</span><span lang="zh">修复后</span></span></h2>
+<label for="repaired"><span class="pre"><span lang="en">Show after</span><span lang="zh">查看修复后</span></span><span class="post"><span lang="en">Show before</span><span lang="zh">查看修复前</span></span></label></div>
+<div class="matrix" aria-hidden="true"><i class="changed" title="fixture 0000"></i><i class="missing" title="fixture 0001"></i><i class="intact" title="fixture 0002"></i><i class="intact" title="fixture 0003"></i><i class="intact" title="fixture 0004"></i><i class="intact" title="fixture 0005"></i><i class="intact" title="fixture 0006"></i><i class="intact" title="fixture 0007"></i><i class="intact" title="fixture 0008"></i><i class="intact" title="fixture 0009"></i><i class="intact" title="fixture 0010"></i><i class="intact" title="fixture 0011"></i><i class="intact" title="fixture 0012"></i><i class="intact" title="fixture 0013"></i><i class="intact" title="fixture 0014"></i><i class="intact" title="fixture 0015"></i><i class="intact" title="fixture 0016"></i><i class="intact" title="fixture 0017"></i><i class="intact" title="fixture 0018"></i><i class="intact" title="fixture 0019"></i><i class="intact" title="fixture 0020"></i><i class="intact" title="fixture 0021"></i><i class="intact" title="fixture 0022"></i><i class="intact" title="fixture 0023"></i><i class="intact" title="fixture 0024"></i><i class="intact" title="fixture 0025"></i><i class="intact" title="fixture 0026"></i><i class="intact" title="fixture 0027"></i><i class="intact" title="fixture 0028"></i><i class="intact" title="fixture 0029"></i><i class="intact" title="fixture 0030"></i><i class="intact" title="fixture 0031"></i><i class="intact" title="fixture 0032"></i><i class="intact" title="fixture 0033"></i><i class="intact" title="fixture 0034"></i><i class="intact" title="fixture 0035"></i><i class="intact" title="fixture 0036"></i><i class="intact" title="fixture 0037"></i><i class="intact" title="fixture 0038"></i><i class="intact" title="fixture 0039"></i><i class="intact" title="fixture 0040"></i><i class="intact" title="fixture 0041"></i><i class="intact" title="fixture 0042"></i><i class="intact" title="fixture 0043"></i><i class="intact" title="fixture 0044"></i><i class="intact" title="fixture 0045"></i><i class="intact" title="fixture 0046"></i><i class="intact" title="fixture 0047"></i><i class="intact" title="fixture 0048"></i><i class="intact" title="fixture 0049"></i><i class="intact" title="fixture 0050"></i><i class="intact" title="fixture 0051"></i><i class="intact" title="fixture 0052"></i><i class="intact" title="fixture 0053"></i><i class="intact" title="fixture 0054"></i><i class="intact" title="fixture 0055"></i><i class="intact" title="fixture 0056"></i><i class="intact" title="fixture 0057"></i><i class="intact" title="fixture 0058"></i><i class="intact" title="fixture 0059"></i><i class="intact" title="fixture 0060"></i><i class="intact" title="fixture 0061"></i><i class="intact" title="fixture 0062"></i><i class="intact" title="fixture 0063"></i><i class="intact" title="fixture 0064"></i><i class="intact" title="fixture 0065"></i><i class="intact" title="fixture 0066"></i><i class="intact" title="fixture 0067"></i><i class="intact" title="fixture 0068"></i><i class="intact" title="fixture 0069"></i><i class="intact" title="fixture 0070"></i><i class="intact" title="fixture 0071"></i><i class="intact" title="fixture 0072"></i><i class="intact" title="fixture 0073"></i><i class="intact" title="fixture 0074"></i><i class="intact" title="fixture 0075"></i><i class="intact" title="fixture 0076"></i><i class="intact" title="fixture 0077"></i><i class="intact" title="fixture 0078"></i><i class="intact" title="fixture 0079"></i><i class="intact" title="fixture 0080"></i><i class="intact" title="fixture 0081"></i><i class="intact" title="fixture 0082"></i><i class="intact" title="fixture 0083"></i><i class="intact" title="fixture 0084"></i><i class="intact" title="fixture 0085"></i><i class="intact" title="fixture 0086"></i><i class="intact" title="fixture 0087"></i><i class="intact" title="fixture 0088"></i><i class="intact" title="fixture 0089"></i><i class="intact" title="fixture 0090"></i><i class="intact" title="fixture 0091"></i><i class="intact" title="fixture 0092"></i><i class="intact" title="fixture 0093"></i><i class="intact" title="fixture 0094"></i><i class="intact" title="fixture 0095"></i><i class="intact" title="fixture 0096"></i><i class="intact" title="fixture 0097"></i><i class="intact" title="fixture 0098"></i><i class="intact" title="fixture 0099"></i><i class="intact" title="fixture 0100"></i><i class="intact" title="fixture 0101"></i><i class="intact" title="fixture 0102"></i><i class="intact" title="fixture 0103"></i><i class="intact" title="fixture 0104"></i><i class="intact" title="fixture 0105"></i><i class="intact" title="fixture 0106"></i><i class="intact" title="fixture 0107"></i><i class="intact" title="fixture 0108"></i><i class="intact" title="fixture 0109"></i><i class="intact" title="fixture 0110"></i><i class="intact" title="fixture 0111"></i><i class="intact" title="fixture 0112"></i><i class="intact" title="fixture 0113"></i><i class="intact" title="fixture 0114"></i><i class="intact" title="fixture 0115"></i><i class="intact" title="fixture 0116"></i><i class="intact" title="fixture 0117"></i><i class="intact" title="fixture 0118"></i><i class="intact" title="fixture 0119"></i></div>
+<div class="legend"><span><i class="dot"></i><span lang="en">Verified</span><span lang="zh">通过校验</span></span>
+<span class="fault"><i class="dot changed"></i><span lang="en">Changed</span><span lang="zh">内容损坏</span></span>
+<span class="fault"><i class="dot missing"></i><span lang="en">Missing</span><span lang="zh">文件缺失</span></span></div>
+<p class="note"><span lang="en">Each cell covers up to 1 Maven module(s). SHA-256 detected the changed JAR even though its size and modification time stayed the same.</span>
+<span lang="zh">每格最多代表 1 个模块。JAR 的大小和修改时间保持不变，SHA-256 校验仍发现内容损坏。</span></p>
+</section>
+<section class="panel"><h2><span lang="en">What changed</span><span lang="zh">具体修复记录</span></h2>
+<div class="row"><span class="tag changed"><span lang="en">Changed</span><span lang="zh">内容损坏</span></span><code>fixture-0000-1.0.0.jar</code><span><span lang="en">Original quarantined, then replaced</span><span lang="zh">保留损坏副本后替换</span></span></div><div class="row"><span class="tag missing"><span lang="en">Missing</span><span lang="zh">文件缺失</span></span><code>fixture-0001-1.0.0.pom</code><span><span lang="en">Restored from the vault</span><span lang="zh">从备份库恢复</span></span></div>
+<p class="note"><span lang="en">The repair wrote 907 bytes of replacement data. The remaining 598 files stayed in place.</span>
+<span lang="zh">目标仓库仅写入 907 字节的修复数据，其他 598 个文件保持原样。</span></p>
+<h2 class="rule"><span lang="en">Java smoke test</span><span lang="zh">Java 调用测试</span></h2>
+<code class="probe">Scale.convert(6) = 42</code><p><span lang="en">A Java client used the recovered JAR on its classpath.</span><span lang="zh">Java 客户端在类路径中加载了恢复后的 JAR。</span></p>
+</section>
+<section class="panel"><h2><span lang="en">Snapshot record</span><span lang="zh">快照记录</span></h2>
+<p class="note"><span lang="en">84,042 bytes across 600 files · 481 distinct objects · 240 checksum files checked. The resumed migration skipped 5 files already verified.</span>
+<span lang="zh">600 个文件共 84,042 字节，去重后保存 481 个对象。验证 240 个校验文件，续传时跳过 5 个已核对文件。</span></p>
+<div class="rule cap">SHA-256 · Manifest</div><code class="sid">3e4c925a7bbf61b98364dbb822137cf919838b2ad4a40f16479264ce9c77d941</code>
+<details class="rule"><summary><span lang="en">Step timings</span><span lang="zh">查看各步用时</span></summary><div class="time"><span lang="en">Capture</span><span lang="zh">创建快照</span><code>910.60 ms</code></div><div class="time"><span lang="en">Repeat capture</span><span lang="zh">重复快照</span><code>955.50 ms</code></div><div class="time"><span lang="en">Audit backup</span><span lang="zh">校验备份</span><code>54.22 ms</code></div><div class="time"><span lang="en">Seed one module</span><span lang="zh">恢复首个模块</span><code>15.76 ms</code></div><div class="time"><span lang="en">Resume migration</span><span lang="zh">继续迁移</span><code>959.53 ms</code></div><div class="time"><span lang="en">Identify differences</span><span lang="zh">检测差异</span><code>121.66 ms</code></div><div class="time"><span lang="en">Repair JAR</span><span lang="zh">定向修复 JAR</span><code>172.81 ms</code></div><div class="time"><span lang="en">Recover POM</span><span lang="zh">恢复 POM</span><code>196.37 ms</code></div><div class="time"><span lang="en">Check all files</span><span lang="zh">全量校验</span><code>84.96 ms</code></div><div class="time"><span lang="en">Repeat restore</span><span lang="zh">重复恢复</span><code>225.60 ms</code></div><div class="time"><span lang="en">Run Java client</span><span lang="zh">运行 Java 客户端</span><code>670.17 ms</code></div></details></section>
+<footer>v0.1.0 · Linux · Python 3.12.16<p><span lang="en">Local synthetic fixture. These timings describe one run on one machine. This drill does not measure production throughput, remote services or Maven dependency resolution.</span>
+<span lang="zh">本地合成样例。耗时仅对应本机单次运行，未测试生产吞吐量、远程服务或 Maven 依赖解析。</span></p></footer>
+</main></body></html>
