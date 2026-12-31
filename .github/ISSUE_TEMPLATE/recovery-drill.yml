@@ -1,0 +1,37 @@
+name: Recovery drill feedback
+description: Share a reproducible result from a synthetic export.
+title: "[Drill] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only synthetic inputs. This issue may be public. Remove internal paths,
+        organization names, real artifact coordinates, logs, credentials and customer data.
+        A demo run documents a test only. It does not imply adoption or endorsement.
+  - type: input
+    id: setup
+    attributes:
+      label: Toolkit version, OS, Python and optional JDK version
+      placeholder: "v0.1.0, OS, Python version, JDK version if used"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Commands and synthetic scenario
+      description: Use a fresh directory. Include the number of modules and any injected failures.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results
+      description: Include exit code, files verified, repairs, repeat writes and any Java result. For a failure, identify the first failing step.
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: What would make recovery easier to evaluate?
+      description: Describe a missing capability, unclear step or suggested improvement.
