@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.coverage
+*.env
+.env*
+.DS_Store
+.idea/
+.vscode/
+# Generated data and potentially sensitive repository exports
+/drill*/
+/vault*/
+/destination*/
+/export*/
+/restored*/
+/backup*/
+/repository*/
+/scratch*/
+**/quarantine/
+**/objects/
+**/manifests/
+*.jar
+*.class
+*.zip
