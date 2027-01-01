@@ -1,0 +1,26 @@
+{
+  "format": "artifact-preflight/v1",
+  "version": "0.2.0.dev0",
+  "status": "review",
+  "source": {
+    "files": 600,
+    "bytes": 84042,
+    "unique_objects": 481,
+    "vault_payload_bytes": 76664,
+    "duplicate_bytes": 7378
+  },
+  "checksums": {
+    "valid": 240,
+    "mismatch": 0,
+    "orphan": 0,
+    "oversized": 0
+  },
+  "target": {
+    "matched": 598,
+    "missing": 1,
+    "changed": 1,
+    "extra": 0,
+    "write_bytes": 907,
+    "quarantine_bytes": 699
+  }
+}
