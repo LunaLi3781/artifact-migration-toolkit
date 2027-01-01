@@ -5,6 +5,7 @@ import hashlib
 import re
 import uuid
 from pathlib import Path
+from typing import Callable
 
 from .storage import (
     CHUNK, Entry, Failure, PathIndex, Vault, assert_no_links, copy_checked,
@@ -12,28 +13,43 @@ from .storage import (
 )
 
 
-def _sidecars(vault: Vault, entries: list[Entry]) -> int:
-    """Check published SHA-256/SHA-512 sidecars before accepting a snapshot."""
+def sidecar_checks(entries: list[Entry], locate: Callable[[Entry], Path]):
+    """Yield (path, problem or None) using the same rules on disk and in a vault."""
     files = {e.path: e for e in entries}
-    count = 0
     for e in entries:
         parent, _, ext = e.path.rpartition(".")
         if ext not in ("sha256", "sha512"):
             continue
         if parent not in files:
-            raise Failure(f"Orphaned checksum: {e.path}")
+            yield e.path, "orphan"
+            continue
         if e.size > 4096:
-            raise Failure(f"Oversized checksum: {e.path}")
-        tokens = vault.blob(e.sha256).read_bytes().split()
+            yield e.path, "oversized"
+            continue
+        with locate(e).open("rb") as stream:
+            data = stream.read(4097)
+        if len(data) > 4096:
+            yield e.path, "oversized"
+            continue
+        tokens = data.split()
         expected = files[parent].sha256
         if ext == "sha512":
             h = hashlib.sha512()
-            with vault.blob(expected).open("rb") as f:
+            with locate(files[parent]).open("rb") as f:
                 while block := f.read(CHUNK):
                     h.update(block)
             expected = h.hexdigest()
-        if not tokens or tokens[0].lower() != expected.encode("ascii"):
-            raise Failure(f"Checksum mismatch: {e.path}")
+        valid = tokens and tokens[0].lower() == expected.encode("ascii")
+        yield e.path, None if valid else "mismatch"
+
+
+def _sidecars(vault: Vault, entries: list[Entry]) -> int:
+    count = 0
+    messages = {"orphan": "Orphaned checksum", "oversized": "Oversized checksum",
+                "mismatch": "Checksum mismatch"}
+    for name, problem in sidecar_checks(entries, lambda e: vault.blob(e.sha256)):
+        if problem:
+            raise Failure(f"{messages[problem]}: {name}")
         count += 1
     return count
 

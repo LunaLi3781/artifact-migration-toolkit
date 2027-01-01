@@ -16,6 +16,14 @@ def parser() -> argparse.ArgumentParser:
                                 description="Migrate and recover offline artifact repositories.")
     p.add_argument("--version", action="version", version=__version__)
     cmds = p.add_subparsers(dest="action", required=True)
+    pre = cmds.add_parser("preflight", help="Read-only export checks and migration estimates")
+    pre.add_argument("source", type=Path, help="Frozen export of regular files")
+    pre.add_argument("--target", type=Path, help="Compare with a separate destination")
+    mode = pre.add_mutually_exclusive_group()
+    mode.add_argument("--details", type=int, default=0, metavar="N",
+                      help="Include at most N relative paths in local JSON (0 to 1000)")
+    mode.add_argument("--html", action="store_true",
+                      help="Print an offline bilingual report with aggregate counts only")
     snap = cmds.add_parser("snapshot", help="Capture a read-only export into a vault")
     snap.add_argument("source", type=Path)
     snap.add_argument("vault", type=Path)
@@ -46,6 +54,9 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv=None) -> int:
     args = parser().parse_args(argv)
+    if args.action == "preflight":
+        from .preflight import command
+        return command(args)
     try:
         if args.action == "snapshot":
             obj = snapshot(args.source, args.vault)
