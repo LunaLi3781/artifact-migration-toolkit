@@ -52,6 +52,23 @@ These are functional checks on small, generated files. Timings and JAR digests
 can vary by machine and Java compiler. This run makes no claim about production
 throughput or external adoption.
 
+## Check a migration before you create a vault
+
+Available in the 0.2 development build. Use the completed drill above as a
+synthetic source. Choose an unused path for the destination.
+
+```sh
+python3 -m artifact_toolkit preflight drill/destination --target new-copy
+python3 -m artifact_toolkit preflight drill/destination --target new-copy --html > preflight.html
+```
+
+Compare a static export against a destination without copying files. See the
+deduplicated payload estimate, checksum failures, conflicts, missing files and
+bytes needed for repairs and quarantine. The default output omits paths and
+hashes. Store reports outside both directories. A missing destination is
+treated as empty. Read the [preflight guide](docs/preflight.md) for exit codes,
+local diagnostics, limitations and a reproducible estimate check.
+
 ## Move an offline export
 
 Use an authorized, quiescent export of regular files. Keep the export, vault and
@@ -100,11 +117,11 @@ python3 -m artifact_toolkit restore drill/vault "$SID" drill/destination --gav "
 | Exit code | Meaning |
 | --- | --- |
 | 0 | Success, including a read-only preview. Look at `before` for planned changes. |
-| 1 | Differences in `verify` or after an applied restore. |
+| 1 | Preflight needs review or is blocked, or differences remain in `verify` or after an applied restore. |
 | 2 | Invalid input, blocked operation, integrity failure or I/O error. |
 | 130 | Interrupted. Inspect the destination and repeat when ready. |
 
-## Limits of v0.1.0
+## Scope and limitations
 
 This version supports exported filesystem trees. It has no remote server API,
 credential handling, ACL migration, index reconstruction, dependency resolution

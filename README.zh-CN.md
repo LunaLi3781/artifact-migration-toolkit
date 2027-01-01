@@ -32,6 +32,23 @@ python3 -m artifact_toolkit demo drill-java --modules 120 --java
 
 Java 验证只运行内置样例。它没有执行 Maven 完整构建，也没有从网络下载依赖。演练结果对应本地合成数据。
 
+## 迁移前只读预检（0.2 开发版）
+
+完成上面的演练后，可以先用合成样例估算容量，无需创建新备份库。以下命令不会创建目标目录。请把报告保存在源目录和目标目录之外，并使用新的文件名。
+
+```sh
+python3 -m artifact_toolkit preflight drill/destination --target new-copy
+python3 -m artifact_toolkit preflight drill/destination --target new-copy --html > preflight.html
+```
+
+打开报告后可切换到中文。预检会显示去重后的对象大小、校验异常、目标文件冲突、需要补齐的文件、预计写入和隔离的字节数。目标路径不存在时按空目录处理，请核对路径。省略 `--target` 可只评估源目录。
+
+- `ready` 退出码为 0。只缺文件时可继续，仍需核实可用空间和写入权限。
+- `review` 或 `blocked` 退出码为 1。前者需要人工检查冲突或额外文件，后者需要先修正源目录中的校验问题。
+- 扫描失败返回 2。仅在本地排查时加 `--details 20`，诊断信息可能包含敏感路径。
+
+默认 JSON 和 HTML 省略路径、文件内容和摘要值。分享前请确认文件数量和大小可以公开。见[预检说明与复现实验](docs/preflight.md)。
+
 ## 不接触真实项目，也可以手动试一次
 
 在第一次演练完成后，把生成的 `drill/destination` 当作另一份独立的测试数据。以下命令适合 macOS 或 Linux 的终端。
